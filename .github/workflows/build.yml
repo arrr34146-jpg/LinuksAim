@@ -6,6 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip LinuksAim.zip
+      - run: |
+          sed -i 's/^import androidx.compose.animation.core.RepeatMode$/import androidx.compose.animation.core.RepeatMode\nimport androidx.compose.animation.core.animateFloat/' LinuksAim/app/src/main/java/com/linuks/aim/ui/Screens1.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
